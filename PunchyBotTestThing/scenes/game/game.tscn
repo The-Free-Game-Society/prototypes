@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://bvh3oy17u5mn3"]
+
+[ext_resource type="Script" uid="uid://liuuont5nonf" path="res://scenes/game/game.gd" id="1_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://kpy2idduxrw6" path="res://components/entities/player/player.tscn" id="2_kelw5"]
+[ext_resource type="PackedScene" uid="uid://drojrgxddhed6" path="res://components/entities/enemy/enemy.tscn" id="3_lfrn8"]
+
+[sub_resource type="Gradient" id="Gradient_rjgr3"]
+offsets = PackedFloat32Array(0, 0.7078652, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.3988764, 0.3988764, 0.3988764, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0qb2x"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qvfpm"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_0qb2x")
+color_ramp = SubResource("Gradient_rjgr3")
+seamless = true
+in_3d_space = true
+seamless_blend_skirt = 0.322
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvfpm"]
+size = Vector2(1798, 115)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtjsn"]
+size = Vector2(118, 491)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvfpm"]
+bg_color = Color(0, 0.6, 0.6, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nx2db"]
+bg_color = Color(0.64322376, 0.5042482, 0, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtjsn"]
+bg_color = Color(0.62336004, 0.4533655, 0.6478438, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[node name="Game" type="Node2D" unique_id=1123530312]
+script = ExtResource("1_0sr1o")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=472363971]
+position = Vector2(559, 632)
+
+[node name="ColorRect" type="TextureRect" parent="StaticBody2D" unique_id=254270687]
+offset_left = -900.0
+offset_top = -11.0
+offset_right = 899.0
+offset_bottom = 104.0
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_qvfpm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=832894217]
+position = Vector2(0, 47.5)
+shape = SubResource("RectangleShape2D_qvfpm")
+debug_color = Color(0.9999998, 0.007315682, 0.07496419, 0.41960785)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=2122753819]
+position = Vector2(0, -443)
+shape = SubResource("RectangleShape2D_qvfpm")
+debug_color = Color(0.9999998, 0.007315682, 0.07496419, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=441874420]
+position = Vector2(-600, -140.5)
+shape = SubResource("RectangleShape2D_wtjsn")
+debug_color = Color(0.9999998, 0.007315682, 0.07496419, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1060239784]
+position = Vector2(311, -140.5)
+shape = SubResource("RectangleShape2D_wtjsn")
+debug_color = Color(0.9999998, 0.007315682, 0.07496419, 0.41960785)
+
+[node name="Player" parent="." unique_id=95642856 instance=ExtResource("2_kelw5")]
+position = Vector2(288, 581)
+
+[node name="enemy" parent="." unique_id=1035343732 node_paths=PackedStringArray("target") instance=ExtResource("3_lfrn8")]
+position = Vector2(531, 607)
+target = NodePath("../Player")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=37738569]
+
+[node name="PlayerVBox" type="VBoxContainer" parent="CanvasLayer" unique_id=1652653631]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayerHBox" type="HBoxContainer" parent="CanvasLayer/PlayerVBox" unique_id=1908696876]
+layout_mode = 2
+
+[node name="Orbicon" type="Panel" parent="CanvasLayer/PlayerVBox/PlayerHBox" unique_id=327727713]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qvfpm")
+
+[node name="Orbslbl" type="Label" parent="CanvasLayer/PlayerVBox/PlayerHBox" unique_id=1813850759]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "ORBS: 0"
+
+[node name="PlayerHBox2" type="HBoxContainer" parent="CanvasLayer/PlayerVBox" unique_id=1082356386]
+visible = false
+layout_mode = 2
+
+[node name="DiamondIcon" type="Panel" parent="CanvasLayer/PlayerVBox/PlayerHBox2" unique_id=1141654665]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nx2db")
+
+[node name="Diamondlbl" type="Label" parent="CanvasLayer/PlayerVBox/PlayerHBox2" unique_id=1904104058]
+layout_mode = 2
+text = "DIAMONDS: 0"
+
+[node name="EnemyVBox" type="VBoxContainer" parent="CanvasLayer" unique_id=1325770298]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -105.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="EnemyHBox" type="HBoxContainer" parent="CanvasLayer/EnemyVBox" unique_id=1767495970]
+layout_mode = 2
+
+[node name="Orbslbl" type="Label" parent="CanvasLayer/EnemyVBox/EnemyHBox" unique_id=1898584682]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "ORBS: 0"
+
+[node name="Orbicon" type="Panel" parent="CanvasLayer/EnemyVBox/EnemyHBox" unique_id=580198393]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wtjsn")
+
+[node name="EnemyHBox2" type="HBoxContainer" parent="CanvasLayer/EnemyVBox" unique_id=675721641]
+visible = false
+layout_mode = 2
+
+[node name="Diamondlbl" type="Label" parent="CanvasLayer/EnemyVBox/EnemyHBox2" unique_id=2140083942]
+layout_mode = 2
+text = "DIAMONDS: 0"
+
+[node name="DiamondIcon" type="Panel" parent="CanvasLayer/EnemyVBox/EnemyHBox2" unique_id=946525005]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wtjsn")
+
+[node name="timer" type="Label" parent="CanvasLayer" unique_id=1589510693]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -77.0
+offset_right = 77.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 34
+text = "TIME LEFT: 00:00"
+horizontal_alignment = 1
+vertical_alignment = 1

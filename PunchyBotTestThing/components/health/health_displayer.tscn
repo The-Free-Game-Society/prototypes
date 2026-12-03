@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d2f0csykvb1k2"]
+
+[ext_resource type="Script" uid="uid://bakuaqw7jr4aa" path="res://components/health/health_displayer.gd" id="1_ugwh2"]
+
+[node name="HealthDisplayer" type="Node2D" unique_id=1538935500]
+script = ExtResource("1_ugwh2")
+
+[node name="Label" type="Label" parent="." unique_id=1040497016]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HEALTH: ???"
+horizontal_alignment = 1
+vertical_alignment = 1

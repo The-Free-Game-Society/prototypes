@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://kpy2idduxrw6"]
+
+[ext_resource type="Script" uid="uid://41mnjharfq87" path="res://components/entities/player/player.gd" id="1_k87f5"]
+[ext_resource type="Script" uid="uid://dp1rvk5cam3ne" path="res://components/damage/damage_zone.gd" id="2_wdtix"]
+[ext_resource type="Script" uid="uid://0ji6gcuwgkus" path="res://components/damage/damage_reciever_zone.gd" id="3_2573b"]
+[ext_resource type="PackedScene" uid="uid://d2f0csykvb1k2" path="res://components/health/health_displayer.tscn" id="4_8adti"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qvfpm"]
+radius = 14.0
+height = 72.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qvfpm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qb2x"]
+radius = 12.0
+height = 64.0
+
+[node name="Player" type="CharacterBody2D" unique_id=95642856]
+collision_layer = 8
+script = ExtResource("1_k87f5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=932900239]
+position = Vector2(0, -37)
+shape = SubResource("CapsuleShape2D_qvfpm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=80798224]
+offset_left = -12.0
+offset_top = -71.0
+offset_right = 11.0
+mouse_filter = 2
+
+[node name="DamageZone" type="Area2D" parent="." unique_id=1952155962]
+position = Vector2(33, -47)
+script = ExtResource("2_wdtix")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=456870902]
+shape = SubResource("CircleShape2D_qvfpm")
+debug_color = Color(0.97612745, 0, 0.41778758, 0.41960785)
+
+[node name="DamageRecieverZone" type="Area2D" parent="." unique_id=1883363349]
+script = ExtResource("3_2573b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageRecieverZone" unique_id=686186023]
+position = Vector2(0, -35)
+shape = SubResource("CapsuleShape2D_0qb2x")
+debug_color = Color(1.2754649e-06, 0.64934725, 0.15954748, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1815944454]
+position = Vector2(0, -84)
+zoom = Vector2(1.88, 1.88)
+limit_enabled = false
+position_smoothing_enabled = true
+
+[node name="HealthDisplayer" parent="." unique_id=1538935500 node_paths=PackedStringArray("health_holder") instance=ExtResource("4_8adti")]
+position = Vector2(0, -113)
+health_holder = NodePath("..")

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://drojrgxddhed6"]
+
+[ext_resource type="Script" uid="uid://b4n8oebi3jja" path="res://components/entities/enemy/enemy.gd" id="1_qi2p4"]
+[ext_resource type="Script" uid="uid://dp1rvk5cam3ne" path="res://components/damage/damage_zone.gd" id="2_iifgy"]
+[ext_resource type="Script" uid="uid://0ji6gcuwgkus" path="res://components/damage/damage_reciever_zone.gd" id="3_epg4t"]
+[ext_resource type="PackedScene" uid="uid://d2f0csykvb1k2" path="res://components/health/health_displayer.tscn" id="4_iifgy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3yqyl"]
+radius = 14.0
+height = 72.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wujgv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hb8ge"]
+radius = 12.0
+height = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qvfpm"]
+radius = 48.166378
+
+[node name="enemy" type="CharacterBody2D" unique_id=1035343732]
+collision_layer = 8
+script = ExtResource("1_qi2p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1138505989]
+position = Vector2(0, -37)
+shape = SubResource("CapsuleShape2D_3yqyl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=254653219]
+offset_left = -12.0
+offset_top = -71.0
+offset_right = 11.0
+mouse_filter = 2
+
+[node name="DamageZone" type="Area2D" parent="." unique_id=1926379174]
+position = Vector2(33, -47)
+script = ExtResource("2_iifgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=102411552]
+shape = SubResource("CircleShape2D_wujgv")
+debug_color = Color(0.97612745, 0, 0.41778758, 0.41960785)
+
+[node name="DamageRecieverZone" type="Area2D" parent="." unique_id=1379465921]
+script = ExtResource("3_epg4t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageRecieverZone" unique_id=765979878]
+position = Vector2(0, -35)
+shape = SubResource("CapsuleShape2D_hb8ge")
+debug_color = Color(1.2754649e-06, 0.64934725, 0.15954748, 0.41960785)
+
+[node name="RangeDetection" type="Area2D" parent="." unique_id=2010827070]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeDetection" unique_id=2034931315]
+position = Vector2(0, -36)
+shape = SubResource("CircleShape2D_qvfpm")
+
+[node name="HealthDisplayer" parent="." unique_id=1538935500 node_paths=PackedStringArray("health_holder") instance=ExtResource("4_iifgy")]
+position = Vector2(0, -131)
+health_holder = NodePath("..")

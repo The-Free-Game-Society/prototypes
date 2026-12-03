@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://vjpefjs800s1"]
+
+[ext_resource type="Script" uid="uid://b6ca7xenca2cc" path="res://components/entities/orb/collect_orb.gd" id="1_iwf0r"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_orb"]
+friction = 0.35
+bounce = 0.65
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qvfpm"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0qb2x"]
+radius = 12.0
+
+[node name="OrbDrop" type="RigidBody2D" unique_id=244685418]
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_orb")
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.5
+script = ExtResource("1_iwf0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130429199]
+shape = SubResource("CircleShape2D_qvfpm")
+debug_color = Color(0.97110707, 0, 0.45343047, 0.41960785)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=617688170]
+scale = Vector2(0.18, 0.18)
+color = Color(0.34620622, 0.5008527, 1, 1)
+polygon = PackedVector2Array(1, -31, 13, -25, 23, -12, 25, 0, 13, 19, -2, 25, -18, 22, -26, 6, -26, -11, -15, -21)
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=1393029275]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1485576811]
+shape = SubResource("CircleShape2D_0qb2x")
+debug_color = Color(0.6677831, 0.51093686, 0, 0.41960785)
+
+[connection signal="area_entered" from="PickupArea" to="." method="_on_pickup_area_area_entered"]

@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://djabsvollobv3"]
+
+[ext_resource type="Script" uid="uid://btaxdj218eyl2" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://ckrcd0i0xfjkk" path="res://vehicle.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cvsgvreimd64t" path="res://textures/vehicle.png" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cw1w8kk81ctto" path="res://drill.tscn" id="4_272bh"]
+[ext_resource type="Script" uid="uid://cvaueow1uihpc" path="res://world.gd" id="5_272bh"]
+[ext_resource type="Script" uid="uid://b87vtjd5fhe2t" path="res://vehicle_controller.gd" id="9_kek77"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5vw27"]
+seed = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_272bh"]
+frequency = 0.02
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kek77"]
+seed = 1
+frequency = 0.02
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_adsq3"]
+size = Vector2(55, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drisr"]
+size = Vector2(45, 20)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adsq3"]
+bg_color = Color(0, 0.18938226, 0.29354203, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_drisr"]
+
+[node name="Main" type="Node2D" unique_id=718024949]
+script = ExtResource("1_0xm2m")
+cave_noise = SubResource("FastNoiseLite_5vw27")
+coal_noise = SubResource("FastNoiseLite_272bh")
+iron_noise = SubResource("FastNoiseLite_kek77")
+
+[node name="Vehicle" type="RigidBody2D" parent="." unique_id=574823177]
+rotation = -1.5707964
+collision_mask = 2
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+linear_damp_mode = 1
+linear_damp = 10.0
+angular_damp_mode = 1
+angular_damp = 5.0
+script = ExtResource("2_h2yge")
+acceleration = 500.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Vehicle" unique_id=390041810]
+rotation = 1.5707964
+texture = ExtResource("3_7mycd")
+
+[node name="Drill" parent="Vehicle/Sprite2D" unique_id=1975027613 instance=ExtResource("4_272bh")]
+position = Vector2(-37, -20)
+
+[node name="Drill2" parent="Vehicle/Sprite2D" unique_id=519507199 instance=ExtResource("4_272bh")]
+position = Vector2(37, -20)
+
+[node name="Camera2D" type="Camera2D" parent="Vehicle" unique_id=235948013]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vehicle" unique_id=518929184]
+position = Vector2(-3, -2.0000002)
+shape = SubResource("RectangleShape2D_adsq3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Vehicle" unique_id=613234131]
+position = Vector2(23.000002, -37)
+shape = SubResource("RectangleShape2D_drisr")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Vehicle" unique_id=1284662257]
+position = Vector2(23, 37)
+shape = SubResource("RectangleShape2D_drisr")
+
+[node name="World" type="Node2D" parent="." unique_id=1631578705]
+position = Vector2(0, -73)
+script = ExtResource("5_272bh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=884887439]
+
+[node name="VehicleController" type="PanelContainer" parent="CanvasLayer" unique_id=1940167999]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_adsq3")
+script = ExtResource("9_kek77")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VehicleController" unique_id=1205811913]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/VehicleController/MarginContainer" unique_id=735559060]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VehicleController/MarginContainer/VBoxContainer" unique_id=484329966]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VehicleController/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1770619564]
+layout_mode = 2
+text = "Throttle"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/VehicleController/MarginContainer/VBoxContainer/HBoxContainer" unique_id=139209624]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxEmpty_drisr")
+min_value = -100.0
+step = 10.0
+tick_count = 21
+ticks_on_borders = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/VehicleController/MarginContainer/VBoxContainer" unique_id=1140337858]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/VehicleController/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1408633968]
+layout_mode = 2
+text = "LEFT"
+
+[node name="Button2" type="Button" parent="CanvasLayer/VehicleController/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1833560022]
+layout_mode = 2
+text = "STRAIGHT"
+
+[node name="Button3" type="Button" parent="CanvasLayer/VehicleController/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=489020178]
+layout_mode = 2
+text = "RIGHT"

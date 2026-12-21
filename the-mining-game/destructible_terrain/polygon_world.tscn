@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bowocl1nfvksw"]
+
+[ext_resource type="Script" uid="uid://ddexmhwboaeef" path="res://destructible_terrain/polygon_world.gd" id="1_b61gh"]
+[ext_resource type="PackedScene" uid="uid://cd8gnk1rxker" path="res://destructible_terrain/polygon_chunk.tscn" id="2_avju1"]
+[ext_resource type="Texture2D" uid="uid://bi253klv4byys" path="res://textures/gravel.png" id="3_3ntci"]
+[ext_resource type="Shader" uid="uid://fg8c2u7je26d" path="res://destructible_terrain/mask.gdshader" id="4_3rniq"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5sisr"]
+texture = ExtResource("3_3ntci")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_adsq3"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_5sisr")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ob68f"]
+viewport_path = NodePath("Polygons")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5sisr"]
+resource_local_to_scene = true
+shader = ExtResource("4_3rniq")
+shader_parameter/mask_texture = SubResource("ViewportTexture_ob68f")
+shader_parameter/invert_mask = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_adsq3"]
+viewport_path = NodePath("Tiles")
+
+[node name="World" type="Node2D" unique_id=108651989]
+script = ExtResource("1_b61gh")
+chunk_scene = ExtResource("2_avju1")
+
+[node name="Polygons" type="SubViewport" parent="." unique_id=1287866645]
+transparent_bg = true
+size = Vector2i(960, 540)
+
+[node name="Chunks" type="Node" parent="Polygons" unique_id=1032432032]
+unique_name_in_owner = true
+
+[node name="Tiles" type="SubViewport" parent="." unique_id=2145213598]
+size = Vector2i(960, 540)
+
+[node name="TileMap" type="TileMap" parent="Tiles" unique_id=1978231295]
+tile_set = SubResource("TileSet_adsq3")
+format = 2
+layer_0/tile_data = PackedInt32Array(0, 0, 0, 65535, 0, 0, -1, 0, 0, -65538, 0, 0, -131074, 0, 0, -2, 0, 0, -3, 0, 0, 65533, 0, 0, 131070, 0, 0, 196606, 0, 0, 196607, 0, 0, 262143, 0, 0, 196608, 0, 0, 196609, 0, 0, 131071, 0, 0, 65534, 0, 0, 131072, 0, 0, 131073, 0, 0, 65537, 0, 0, 65536, 0, 0, 1, 0, 0, -65535, 0, 0, -65536, 0, 0, 131074, 0, 0, 196610, 0, 0, 262147, 0, 0, 262148, 0, 0, 327684, 0, 0, 393220, 0, 0, 393219, 0, 0, 458755, 0, 0, 393218, 0, 0, 393217, 0, 0, 327681, 0, 0, 262145, 0, 0, 262146, 0, 0, 327683, 0, 0, 327680, 0, 0, 262144, 0, 0, 327682, 0, 0, 196612, 0, 0, 196613, 0, 0, 131077, 0, 0, 131078, 0, 0, 196614, 0, 0, 262150, 0, 0, 65541, 0, 0, 65542, 0, 0, 65543, 0, 0, 65544, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 458757, 0, 0, 458758, 0, 0, 458759, 0, 0, 458760, 0, 0, 524296, 0, 0, 524297, 0, 0, 524295, 0, 0, 524294, 0, 0, 524293, 0, 0, 458756, 0, 0, 524298, 0, 0, 524299, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=77097057]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=860028018]
+material = SubResource("ShaderMaterial_5sisr")
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_adsq3")

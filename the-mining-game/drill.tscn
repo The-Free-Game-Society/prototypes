@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cw1w8kk81ctto"]
+
+[ext_resource type="Script" uid="uid://7yoh5ir67a3v" path="res://drill.gd" id="1_6i236"]
+[ext_resource type="Texture2D" uid="uid://c418yno1o878r" path="res://textures/drill_1.png" id="1_xj5j7"]
+[ext_resource type="Texture2D" uid="uid://b83ifxleq0v7y" path="res://textures/drill_2.png" id="2_6i236"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_adsq3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xj5j7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6i236")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_adsq3"]
+radius = 40.0
+
+[node name="Drill" type="Node2D" unique_id=1975027613]
+script = ExtResource("1_6i236")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1589293446]
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_adsq3")
+autoplay = "default"
+frame_progress = 0.3085428
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=692201087]
+modulate = Color(1, 1, 1, 0.2627451)
+position = Vector2(0, -12)
+enabled = false
+shape = SubResource("CircleShape2D_adsq3")
+target_position = Vector2(0, 0)
+max_results = 100
+collision_mask = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1758055822]
+wait_time = 0.2
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

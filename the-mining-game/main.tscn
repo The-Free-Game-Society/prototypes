@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://djabsvollobv3"]
+
+[ext_resource type="Script" uid="uid://btaxdj218eyl2" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Material" uid="uid://pysyr5jn4w12" path="res://terrain_block_shader_material.tres" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://dn668cq4t7j8n" path="res://world_terrain_layer.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://b4gfi26hwxa8i" path="res://world.gd" id="5_272bh"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5vw27"]
+seed = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_h2yge"]
+seed = 1
+frequency = 0.02
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0xm2m"]
+frequency = 0.02
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_272bh"]
+frequency = 0.02
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kek77"]
+seed = 1
+frequency = 0.02
+
+[node name="Main" type="Node2D" unique_id=718024949]
+script = ExtResource("1_0xm2m")
+cave_noise = SubResource("FastNoiseLite_5vw27")
+gravel_noise = SubResource("FastNoiseLite_h2yge")
+dirt_noise = SubResource("FastNoiseLite_0xm2m")
+coal_noise = SubResource("FastNoiseLite_272bh")
+iron_noise = SubResource("FastNoiseLite_kek77")
+
+[node name="World" type="Node2D" parent="." unique_id=692621138]
+script = ExtResource("5_272bh")
+
+[node name="ColorRect" type="ColorRect" parent="World" unique_id=1242295662]
+material = ExtResource("3_h2yge")
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_1bvp3")
+size_factor = 5.0

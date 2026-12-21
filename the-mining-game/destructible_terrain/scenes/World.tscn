@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://bowocl1nfvksw"]
-
-[ext_resource type="Script" uid="uid://ddexmhwboaeef" path="res://destructible_terrain/scripts/World.gd" id="1"]
-
-[node name="World" type="Node2D" unique_id=108651989]
-script = ExtResource("1")
-
-[node name="Chunks" type="Node" parent="." unique_id=1032432032]

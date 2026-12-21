@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dr3yurvx4422f"]
+
+[ext_resource type="Shader" uid="uid://fg8c2u7je26d" path="res://mask.gdshader" id="1_sey6m"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_sey6m")
+shader_parameter/invert_mask = false

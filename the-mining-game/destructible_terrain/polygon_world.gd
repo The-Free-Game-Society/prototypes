@@ -1,19 +1,46 @@
+# Adapted from Godot-Destructable-Terrain
+# Source: https://github.com
+#
+# MIT License
+#
+# Copyright (c) 2021 Miles Turin
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 extends Node2D
 
-const CHUNK = preload("res://destructible_terrain/scenes/Chunk.tscn")
 const CHUNK_SIZE := 8
 const SQUARE_SIZE := 16
 
+@export var chunk_scene: PackedScene
 @export var height := 64
 @export var width := 64
+
 var v_chunks: int = ceil(float(height) / float(CHUNK_SIZE))
 var h_chunks: int = ceil(float(width) / float(CHUNK_SIZE))
 var chunks := []
 var altered_chunks := {}
-#FIX NOISE- AIR SHOULD ALWAYS BE ZERO, ROCK SHOULD ALWAYS BE 1 INSIDE
+
+@onready var chunks_node: Node = %Chunks
+
 
 func _ready() -> void:
-	get_tree().debug_collisions_hint = true
+	#get_tree().debug_collisions_hint = true
 	randomize()
 	generate_world(_get_noise(randi()))
 
@@ -25,7 +52,7 @@ func _process(_delta: float) -> void:
 func _get_noise(noise_seed: int) -> Array:  #priv mark?
 	var noise := FastNoiseLite.new()
 	noise.seed = noise_seed
-	var n_max := 0.0
+	var n_max := -0.5
 	var n_avg := 0.0
 	for i in range(height):
 		for j in range(width):
@@ -49,14 +76,14 @@ func generate_world(terrain_data: Array) -> void:
 		chunks[i] = []
 		chunks[i].resize(h_chunks)
 		for j in range(h_chunks):
-			chunks[i][j] = CHUNK.instantiate()
+			chunks[i][j] = chunk_scene.instantiate()
 			chunks[i][j].set_size(CHUNK_SIZE, SQUARE_SIZE)
 			chunks[i][j].position = Vector2(j, i) * CHUNK_SIZE * SQUARE_SIZE
 			for k in range(CHUNK_SIZE + 1):
 				for l in range(CHUNK_SIZE + 1):
 					chunks[i][j].vertices[k][l] = terrain_data[i * CHUNK_SIZE + k][j * CHUNK_SIZE + l]
-			$Chunks.add_child(chunks[i][j])
-	for chunk in $Chunks.get_children():
+			chunks_node.add_child(chunks[i][j])
+	for chunk in chunks_node.get_children():
 		chunk.initalize_mesh()
 
 func set_vertex(row: int, col: int, value: float, add: bool = false) -> void:

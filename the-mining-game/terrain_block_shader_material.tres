@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://pysyr5jn4w12"]
+
+[ext_resource type="Shader" uid="uid://bv6ubhw1crm2i" path="res://terrain_block.gdshader" id="1_5akl6"]
+[ext_resource type="CompressedTexture2DArray" uid="uid://delhudjlhrci7" path="res://textures/terrain_block_array.png" id="2_7dbns"]
+
+[resource]
+shader = ExtResource("1_5akl6")
+shader_parameter/terrain_textures = ExtResource("2_7dbns")
+shader_parameter/grid_size = Vector2(200, 200)
+shader_parameter/cell_pixel_size = 10.0
+shader_parameter/texture_pixel_size = 64.0

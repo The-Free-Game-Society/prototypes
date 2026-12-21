@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi253klv4byys"
-path="res://.godot/imported/rock_64px.png-0be197ebe52d8adfa9f7c333885e500a.ctex"
+path="res://.godot/imported/gravel.png-c2cd7799cb9f58b958191d79563873c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/rock_64px.png"
-dest_files=["res://.godot/imported/rock_64px.png-0be197ebe52d8adfa9f7c333885e500a.ctex"]
+source_file="res://textures/gravel.png"
+dest_files=["res://.godot/imported/gravel.png-c2cd7799cb9f58b958191d79563873c1.ctex"]
 
 [params]
 
